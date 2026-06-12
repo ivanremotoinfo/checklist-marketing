@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist de Marketing | SuporteADV</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d0d; color: #e0e0e0; padding: 24px 16px; }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #222; }
+  h1 { font-size: 1.5rem; color: #008080; margin-bottom: 6px; }
+  .subtitle { font-size: 0.88rem; color: #888; line-height: 1.5; }
+  .brand { font-size: 0.78rem; margin-top: 8px; color: #555; }
+  .brand span.s { color: #8B00FF; font-weight: 700; }
+  .brand span.a { color: #008080; font-weight: 700; }
+
+  .card { background: #111; border-radius: 10px; border: 1px solid #222; border-left: 3px solid #8B00FF; padding: 20px 22px; margin-bottom: 14px; }
+  .card-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #008080; font-weight: 700; margin-bottom: 16px; }
+
+  /* Tabs periodicidade */
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 100px; padding: 9px; border-radius: 8px; border: 1.5px solid #333; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: #888; background: #1a1a1a; text-transform: uppercase; transition: all 0.18s; text-align: center; }
+  .tab:hover { border-color: #008080; color: #008080; }
+  .tab.ativo { background: #008080; border-color: #008080; color: #fff; }
+
+  /* Barra de progresso */
+  .prog-wrap { background: #1a1a1a; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .prog-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.82rem; }
+  .prog-info .pi-label { color: #888; }
+  .prog-info .pi-val { color: #008080; font-weight: 700; font-family: 'Courier New', monospace; }
+  .prog-bg { background: #333; border-radius: 6px; height: 14px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 6px; transition: width 0.3s; background: #008080; }
+  .prog-fill.completo { background: #00ff00; }
+
+  /* Itens do checklist */
+  .checklist-secao { margin-bottom: 16px; }
+  .cs-titulo { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: #008080; margin-bottom: 8px; padding: 4px 10px; background: #0a1a1a; border-radius: 4px; display: inline-block; }
+  .cs-items { display: flex; flex-direction: column; gap: 6px; }
+
+  .check-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #1a1a1a; border-radius: 8px; border: 1.5px solid #222; cursor: pointer; transition: all 0.15s; user-select: none; }
+  .check-item:hover { border-color: #333; background: #1e1e1e; }
+  .check-item.marcado { background: #0a1a0a; border-color: #1a4a1a; }
+
+  .ci-check { width: 22px; height: 22px; border: 2px solid #444; border-radius: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; transition: all 0.15s; }
+  .check-item.marcado .ci-check { background: #00ff00; border-color: #00ff00; color: #000; }
+
+  .ci-info { flex: 1; }
+  .ci-nome { font-size: 0.88rem; color: #ccc; font-weight: 500; }
+  .check-item.marcado .ci-nome { color: #00ff00; text-decoration: line-through; opacity: 0.7; }
+  .ci-obs { font-size: 0.72rem; color: #444; margin-top: 2px; }
+  .check-item.marcado .ci-obs { opacity: 0.5; }
+
+  .ci-freq { font-size: 0.62rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; flex-shrink: 0; }
+  .ci-freq.diario { background: #1a3a1a; color: #00ff00; }
+  .ci-freq.semanal { background: #1a1a3a; color: #8B00FF; }
+  .ci-freq.mensal { background: #3a2a1a; color: #ffaa00; }
+  .ci-freq.trimestral { background: #1a3a3a; color: #44ffcc; }
+
+  /* Botões */
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  button.resetar { background: transparent; color: #555; border: 1.5px solid #333; padding: 9px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+  button.resetar:hover { border-color: #555; color: #888; }
+  button.exportar { background: #008080; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+  button.exportar:hover { background: #006666; }
+  button.imprimir { background: #8B00FF; color: #fff; border: none; padding: 9px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+
+  .info-box { background: #0d1a1a; border: 1px solid #1a3a3a; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #666; line-height: 1.6; }
+  .info-box b { color: #008080; }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .card:not(#checklist-card), .header, .btn-row, .info-box { display: none !important; }
+    .check-item { background: #fff !important; border: 1px solid #ccc !important; }
+    .ci-nome { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Checklist de Marketing Jurídico</h1>
+    <p class="subtitle">Rotina completa de marketing digital para escritórios de advocacia — tarefas diárias, semanais, mensais e trimestrais.</p>
+    <p class="brand"><span class="s">suporte</span><span class="a">ADV</span>.br — Ferramentas para Advogados</p>
+  </div>
+
+  <div class="info-box">
+    <b>Como usar:</b> Marque as tarefas concluídas no período. Use as abas para alternar entre rotina diária, semanal, mensal e trimestral. Seu progresso é salvo automaticamente no navegador.
+  </div>
+
+  <!-- Tabs periodicidade -->
+  <div class="tabs" id="tabs">
+    <div class="tab ativo" onclick="setPeriodo('diario')">📅 Diário</div>
+    <div class="tab" onclick="setPeriodo('semanal')">🗓️ Semanal</div>
+    <div class="tab" onclick="setPeriodo('mensal')">📆 Mensal</div>
+    <div class="tab" onclick="setPeriodo('trimestral')">📊 Trimestral</div>
+    <div class="tab" onclick="setPeriodo('todos')">🔍 Todos</div>
+  </div>
+
+  <!-- Progresso -->
+  <div class="prog-wrap" id="prog-wrap">
+    <div class="prog-info">
+      <span class="pi-label" id="prog-label">0 de 0 concluídas</span>
+      <span class="pi-val" id="prog-pct">0%</span>
+    </div>
+    <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Checklist -->
+  <div class="card" id="checklist-card">
+    <div class="card-label" id="checklist-titulo">Rotina Diária</div>
+    <div id="checklist-container"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="resetar" onclick="resetar()">↺ Resetar tudo</button>
+    <button class="exportar" onclick="exportarProgresso()">💾 Exportar progresso</button>
+    <button class="imprimir" onclick="window.print()">🖨️ Imprimir checklist</button>
+  </div>
+
+</div>
+
+<script>
+const dados = {
+  diario: {
+    titulo: '📅 Rotina Diária — Redes Sociais e Atendimento',
+    secoes: [
+      { titulo: 'Conteúdo', itens: [
+        { nome:'Publicar 1 post ou Reels no Instagram', freq:'diario' },
+        { nome:'Postar pelo menos 1 Story interativo', freq:'diario', obs:'Enquetes, perguntas, bastidores' },
+        { nome:'Responder comentários e DMs do dia anterior', freq:'diario' },
+      ]},
+      { titulo: 'Atendimento e Leads', itens: [
+        { nome:'Verificar e responder mensagens do WhatsApp Business', freq:'diario' },
+        { nome:'Atualizar status/situação dos leads em andamento', freq:'diario' },
+        { nome:'Verificar novas avaliações no Google Meu Negócio', freq:'diario' },
+      ]},
+      { titulo: 'Monitoramento', itens: [
+        { nome:'Checar métricas básicas do post do dia anterior (alcance, curtidas)', freq:'diario' },
+        { nome:'Verificar se anúncios pagos (Meta Ads) estão ativos e sem erro', freq:'diario' },
+      ]},
+    ]
+  },
+  semanal: {
+    titulo: '🗓️ Rotina Semanal — Planejamento e Produção',
+    secoes: [
+      { titulo: 'Planejamento de Conteúdo', itens: [
+        { nome:'Planejar pauta de conteúdo da semana (3-5 posts)', freq:'semanal' },
+        { nome:'Gravar/produzir conteúdo em lote (batch content)', freq:'semanal', obs:'Gravar vários vídeos de uma vez' },
+        { nome:'Revisar calendário de datas comemorativas do mês', freq:'semanal' },
+      ]},
+      { titulo: 'Engajamento', itens: [
+        { nome:'Interagir com perfis de outros advogados/parceiros', freq:'semanal' },
+        { nome:'Postar pelo menos 1 conteúdo educativo (dica jurídica)', freq:'semanal' },
+        { nome:'Postar pelo menos 1 conteúdo de bastidores/humanizado', freq:'semanal' },
+      ]},
+      { titulo: 'Anúncios e Tráfego', itens: [
+        { nome:'Revisar performance dos anúncios da semana (CTR, CPL)', freq:'semanal' },
+        { nome:'Ajustar orçamento de campanhas conforme resultado', freq:'semanal' },
+        { nome:'Testar nova variação de criativo/copy (A/B test)', freq:'semanal' },
+      ]},
+      { titulo: 'SEO e Site', itens: [
+        { nome:'Publicar 1 artigo no blog (jurisprudência/conteúdo)', freq:'semanal' },
+        { nome:'Verificar formulários de contato do site (testar envio)', freq:'semanal' },
+      ]},
+    ]
+  },
+  mensal: {
+    titulo: '📆 Rotina Mensal — Análise e Estratégia',
+    secoes: [
+      { titulo: 'Análise de Resultados', itens: [
+        { nome:'Gerar relatório mensal de métricas (Instagram Insights)', freq:'mensal' },
+        { nome:'Analisar Google Analytics do site (visitas, conversões)', freq:'mensal' },
+        { nome:'Calcular custo por lead (CPL) e taxa de conversão em clientes', freq:'mensal' },
+        { nome:'Identificar os 3 posts com melhor performance do mês', freq:'mensal' },
+      ]},
+      { titulo: 'Planejamento', itens: [
+        { nome:'Definir temas/pautas de conteúdo do próximo mês', freq:'mensal' },
+        { nome:'Revisar e ajustar orçamento de anúncios do próximo mês', freq:'mensal' },
+        { nome:'Planejar campanhas para datas comemorativas do mês seguinte', freq:'mensal' },
+      ]},
+      { titulo: 'Reputação e Avaliações', itens: [
+        { nome:'Solicitar avaliações no Google de clientes recentes', freq:'mensal' },
+        { nome:'Responder todas as avaliações pendentes (positivas e negativas)', freq:'mensal' },
+      ]},
+      { titulo: 'Atualização de Materiais', itens: [
+        { nome:'Atualizar destaques do Instagram (Stories fixados)', freq:'mensal' },
+        { nome:'Revisar bio do Instagram e links', freq:'mensal' },
+        { nome:'Atualizar portfólio/site com novos casos (sem identificar clientes)', freq:'mensal' },
+      ]},
+    ]
+  },
+  trimestral: {
+    titulo: '📊 Rotina Trimestral — Estratégia e Auditoria',
+    secoes: [
+      { titulo: 'Auditoria Geral', itens: [
+        { nome:'Auditoria de SEO do site (palavras-chave, velocidade, mobile)', freq:'trimestral' },
+        { nome:'Revisar concorrência — o que outros escritórios estão fazendo', freq:'trimestral' },
+        { nome:'Verificar consistência da marca em todos os canais', freq:'trimestral' },
+      ]},
+      { titulo: 'Estratégia', itens: [
+        { nome:'Revisar persona/público-alvo das campanhas', freq:'trimestral' },
+        { nome:'Avaliar ROI geral do marketing (investido vs retorno)', freq:'trimestral' },
+        { nome:'Definir metas de marketing para o próximo trimestre', freq:'trimestral' },
+        { nome:'Avaliar necessidade de novas ferramentas/ferramentas pagas', freq:'trimestral' },
+      ]},
+      { titulo: 'Conteúdo de Longo Prazo', itens: [
+        { nome:'Produzir conteúdo "pilar" (vídeo/artigo extenso e completo)', freq:'trimestral' },
+        { nome:'Revisar e atualizar e-books/materiais ricos para captação', freq:'trimestral' },
+        { nome:'Avaliar parcerias com outros profissionais (contadores, etc.)', freq:'trimestral' },
+      ]},
+    ]
+  },
+};
+
+let periodoAtual = 'diario';
+let estadoItens = JSON.parse(localStorage.getItem('checklist-marketing-estado') || '{}');
+
+function setPeriodo(p) {
+  periodoAtual = p;
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const ps = ['diario','semanal','mensal','trimestral','todos'];
+    t.className = 'tab' + (ps[i] === p ? ' ativo' : '');
+  });
+  render();
+}
+
+function render() {
+  const container = document.getElementById('checklist-container');
+  container.innerHTML = '';
+
+  const periodos = periodoAtual === 'todos' ? Object.keys(dados) : [periodoAtual];
+  document.getElementById('checklist-titulo').textContent = periodoAtual === 'todos' ? '🔍 Todas as Rotinas' : dados[periodoAtual].titulo;
+
+  let totalItens = 0, totalMarcados = 0;
+
+  periodos.forEach(pKey => {
+    const lista = dados[pKey];
+    if (periodoAtual === 'todos') {
+      const h = document.createElement('div');
+      h.style.cssText = 'font-size:0.85rem;font-weight:700;color:#8B00FF;margin:14px 0 8px;text-transform:uppercase';
+      h.textContent = lista.titulo;
+      container.appendChild(h);
+    }
+
+    lista.secoes.forEach((sec, si) => {
+      const div = document.createElement('div');
+      div.className = 'checklist-secao';
+      const secId = `${pKey}-${si}`;
+      div.innerHTML = `<div class="cs-titulo">${sec.titulo}</div><div class="cs-items" id="sec-${secId}"></div>`;
+      container.appendChild(div);
+
+      sec.itens.forEach((item, ii) => {
+        const key = `${pKey}_${si}_${ii}`;
+        totalItens++;
+        if (estadoItens[key]) totalMarcados++;
+        appendItem(document.getElementById(`sec-${secId}`), key, item);
+      });
+    });
+  });
+
+  atualizarProgresso(totalMarcados, totalItens);
+}
+
+function appendItem(container, key, item) {
+  const marcado = !!estadoItens[key];
+  const div = document.createElement('div');
+  div.className = `check-item${marcado ? ' marcado' : ''}`;
+  div.id = `item-${key}`;
+  div.onclick = () => toggleItem(key);
+  div.innerHTML = `
+    <div class="ci-check">${marcado ? '✓' : ''}</div>
+    <div class="ci-info">
+      <div class="ci-nome">${item.nome}</div>
+      ${item.obs ? `<div class="ci-obs">${item.obs}</div>` : ''}
+    </div>
+    <span class="ci-freq ${item.freq}">${item.freq}</span>`;
+  container.appendChild(div);
+}
+
+function toggleItem(key) {
+  estadoItens[key] = !estadoItens[key];
+  localStorage.setItem('checklist-marketing-estado', JSON.stringify(estadoItens));
+  const el = document.getElementById(`item-${key}`);
+  const marcado = estadoItens[key];
+  el.className = `check-item${marcado ? ' marcado' : ''}`;
+  el.querySelector('.ci-check').textContent = marcado ? '✓' : '';
+
+  // Recalcula progresso
+  const periodos = periodoAtual === 'todos' ? Object.keys(dados) : [periodoAtual];
+  let total = 0, marcados = 0;
+  periodos.forEach(pKey => {
+    dados[pKey].secoes.forEach((sec, si) => {
+      sec.itens.forEach((item, ii) => {
+        total++;
+        if (estadoItens[`${pKey}_${si}_${ii}`]) marcados++;
+      });
+    });
+  });
+  atualizarProgresso(marcados, total);
+}
+
+function atualizarProgresso(marcados, total) {
+  const pct = total > 0 ? Math.round(marcados / total * 100) : 0;
+  document.getElementById('prog-label').textContent = `${marcados} de ${total} concluídas`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  const fill = document.getElementById('prog-fill');
+  fill.style.width = pct + '%';
+  fill.className = `prog-fill${pct === 100 ? ' completo' : ''}`;
+}
+
+function resetar() {
+  if (!confirm('Resetar todo o progresso do checklist?')) return;
+  estadoItens = {};
+  localStorage.removeItem('checklist-marketing-estado');
+  render();
+}
+
+function exportarProgresso() {
+  const periodos = periodoAtual === 'todos' ? Object.keys(dados) : [periodoAtual];
+  const linhas = [`CHECKLIST DE MARKETING — ${new Date().toLocaleDateString('pt-BR')}`, ''];
+  periodos.forEach(pKey => {
+    linhas.push(dados[pKey].titulo);
+    dados[pKey].secoes.forEach((sec, si) => {
+      linhas.push(`\n${sec.titulo}:`);
+      sec.itens.forEach((item, ii) => {
+        const key = `${pKey}_${si}_${ii}`;
+        linhas.push(`  [${estadoItens[key] ? 'x' : ' '}] ${item.nome}`);
+      });
+    });
+    linhas.push('');
+  });
+  const txt = linhas.join('\n');
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.querySelector('button.exportar');
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.textContent = '💾 Exportar progresso', 2000);
+  });
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
